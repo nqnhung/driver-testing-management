@@ -3,26 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hệ thống đặt lịch CLB Võ – Tài liệu dự án</title>
+<title>Hệ thống tích hợp AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"><style>
 :root{
-  --bg:#eef1ec; --card:#ffffff; --ink:#1b2a2f; --muted:#5a6b70; --line:#d3dad3;
-  --banner1:#1b2a2f; --banner2:#34505a;
+  --bg:#f4f7fb;      /* Nền trắng xanh dịu mắt, làm nổi bật các thẻ trắng */
+  --card:#ffffff;    /* Thẻ trắng tinh tế */
+  --ink:#0f172a;     /* Chữ đen xanh đậm (Slate) cực kỳ dễ đọc */
+  --muted:#475569;   /* Chữ phụ xám xanh rõ nét */
+  --line:#cbd5e1;    /* Đường viền thanh mảnh */
+  --banner1:#0f294a; /* Xanh Navy đậm quyền lực (góc trái trên) */
+  --banner2:#1d63b8; /* Xanh dương công nghệ tươi sáng (góc phải dưới) */
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#121a1d; --card:#1b272b; --ink:#e7eeea; --muted:#9bacaf; --line:#2e3e43;
   --banner1:#0b1214; --banner2:#24404a;}
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6}
-.wrap{max-width:860px;margin:0 auto;padding:40px 20px 56px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;line-height:1.6}
+h1, h2, .banner h1{font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:-0.02em}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 20px 56px}
 h1{text-align:center;font-size:1.7rem;margin:0 0 6px}
 .sub{text-align:center;color:var(--muted);margin:0 0 28px}
 .banner{height:200px;border-radius:12px;background:linear-gradient(135deg,var(--banner1),var(--banner2));
   display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.banner span{font-size:9rem;color:rgba(255,255,255,.12);font-weight:700;line-height:1}
+.banner span{font-size:9rem;color:rgba(255,255,255,.08);font-weight:700;line-height:1}
 .banner b{position:absolute;color:#fff;font-size:1.15rem;font-weight:600;letter-spacing:.02em}
 .banner img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .overview{max-width:640px;margin:28px auto 36px;text-align:center}
@@ -37,6 +42,26 @@ a.doc:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .doc strong{display:block;font-size:.95rem}
 .doc small{color:var(--muted);font-size:.8rem}
 .doc.soon{opacity:.55;border-left-color:var(--muted);cursor:not-allowed}
+.doc.featured {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  border: 1.5px solid #e11d48;
+  border-left: 6px solid #be123c;
+  box-shadow: 0 6px 16px -4px rgba(225, 29, 72, 0.2);
+}
+.doc.featured strong { color: #9f1239; }
+.badge-noel {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  color: #ffffff;
+  border: 1px solid #fbbf24;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+}
+
 .tag{margin-left:auto;font-size:.72rem;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--muted);white-space:nowrap}
 footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:40px}
 @media (prefers-reduced-motion:reduce){.doc{transition:none}}
@@ -45,21 +70,21 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:40px}
 <body>
 <main class="wrap">
 
-  <h1>Tài liệu dự án</h1>
+  <h1>Tài liệu dự án 🚦 </h1>
 
   <!-- Muốn dùng ảnh banner riêng: thêm <img src="images/banner.png" alt=""> vào trong .banner -->
   <div class="banner" role="img" aria-label="Banner dự án">
-    <span>道</span><b><h1>🥋 Hệ thống đặt lịch CLB Võ</h1> </b>
-  </div>
+    <span>DRIVE</span><b><h1>🎄 HỆ THỐNG QUẢN LÝ TRUNG TÂM SÁT HẠCH ✨</h1> </b>
+  </div>  
 
   <p class="overview">
-    <strong>Tổng quan:</strong> Hệ thống giúp học viên đặt chỗ vào lớp Basic hoặc Advanced
-    theo trình độ, giúp giáo viên nắm sĩ số từng ca và giúp chủ CLB kiểm soát sức chứa lớp học.
+    <strong>Tổng quan:</strong> Ứng dụng web hỗ trợ nhân viên tiếp nhận dò tìm, điểm danh hồ sơ thí sinh từ file
+     Excel bằng giọng nói (TTS), tự động gán Người quản lý theo chế độ ghim nhanh và xuất báo cáo trực tiếp theo thời gian thực.
   </p>
 
   <div id="app"></div>
 
-  <footer>Cập nhật lần cuối: <span id="updated">--</span></footer>
+  <footer>Nguyen Quynh Nhung cập nhật lần cuối: <span id="updated">--</span></footer>
 </main>
 
 <script>
@@ -67,40 +92,29 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:40px}
    href: đường dẫn tới tài liệu (file trong thư mục docs/ hoặc link ngoài).
    Để href = "" thì ô hiện "Sắp có" và không bấm được. */
 const SECTIONS = [
-  { title: "🎯 Khởi tạo dự án", items: [
-    { name: "Vision & Scope (BRD)",  desc: "Mục tiêu, phạm vi, giá trị mang lại",  icon: "🎯", color: "#6b4fa0", href: "" },
-    { name: "Stakeholder Analysis",  desc: "Ai liên quan, ai quyết định",            icon: "👥", color: "#6b4fa0", href: "" },
-    { name: "Thuật ngữ (Glossary)",  desc: "Basic, Advanced, ca, sức chứa...",       icon: "📖", color: "#6b4fa0", href: "" },
+  { title: "🎯KHỞI TẠO DỰ ÁN", items: [
+    { name: "BRD", color: "#6b4fa0", href: "" },
+    { name: "Thuật ngữ", color: "#6b4fa0", href: "" },
   ]},
-  { title: "🔍 Phân tích", items: [
-    { name: "Quy trình nghiệp vụ",   desc: "As-Is / To-Be, luồng đặt lịch",          icon: "🔀", color: "#00897b", href: "docs/test-plan.html" },
-    { name: "Use Case",              desc: "Sơ đồ và đặc tả use case",               icon: "🧩", color: "#00897b", href: "" },
-    { name: "Business Rules",        desc: "Danh mục quy tắc nghiệp vụ (BR-xx)",     icon: "⚖️", color: "#00897b", href: "" },
-    { name: "Wireframe / Mockup",    desc: "Thiết kế giao diện (link Figma)",        icon: "🖼️", color: "#00897b", href: "docs/test-plan.html" },
-    { name: "ERD & Data Dictionary", desc: "Mô hình dữ liệu",                        icon: "🗄️", color: "#00897b", href: "" },
+  { title: "📖Phân tích", items: [
+    { name: "Quy trình nghiệp vụ", color: "#00897b", href: "docs/test-plan.html" },
+    { name: "Live Demo", icon: "🎅", color: "#be123c", featured: true, href: "https://nqnhung.github.io/test_AI_do_danh_sach/" },
+    { name: "ERD & Data Dictionary", color: "#00897b", href: "" },
   ]},
-  { title: "📋 Yêu cầu", items: [
-    { name: "Đặc tả (SRS)",          desc: "Quy tắc nghiệp vụ, ma trận lịch",        icon: "📄", color: "#2f6fa3", href: "https://nqnhung.github.io/dojo-booking-system" },
-    { name: "User Stories",          desc: "Câu chuyện người dùng, tiêu chí chấp nhận", icon: "📝", color: "#d9822b", href: "" },
-    { name: "Traceability Matrix",   desc: "Liên kết yêu cầu ↔ test case",           icon: "🔗", color: "#2f6fa3", href: "" },
+  { title: "📄Yêu cầu", items: [
+    { name: "Đặc tả (SRS)",color: "#2f6fa3", href: "https://github.com/nqnhung/test_AI_do_danh_sach/blob/main/SRS_Do_Danh_Sach_Ho_So.md" },
+    { name: "User Stories",  color: "#d9822b", href: "" },
   ]},
-  { title: "🧪 Kiểm thử", items: [
-    { name: "Test Plan",             desc: "Kế hoạch kiểm thử",                      icon: "📒", color: "#2e8b57", href: "docs/test-plan.html" },
-    { name: "Test Cases – Module 1", desc: "Quản lý học viên & level",               icon: "✅", color: "#2f6fa3", href: "docs/testcases-1.html" },
-    { name: "Test Cases – Module 2", desc: "Quản lý lớp & lịch",                     icon: "✅", color: "#2f6fa3", href: "" },
-    { name: "Test Cases – Module 3", desc: "Đặt và hủy chỗ",                         icon: "✅", color: "#2f6fa3", href: "" },
-    { name: "UAT Plan",              desc: "Kế hoạch nghiệm thu cùng khách",         icon: "🤝", color: "#2e8b57", href: "docs/test-plan.html" },
-    { name: "Bug Report",            desc: "Danh sách lỗi",                          icon: "🪲", color: "#b5483a", href: "" },
-  ]},
-  { title: "🗂️ Quản lý dự án", items: [
-    { name: "Q&A Log",               desc: "Câu hỏi mở và câu trả lời của khách",    icon: "❓", color: "#c0392b", href: "docs/test-plan.html" },
-    { name: "Biên bản họp",          desc: "Meeting minutes",                        icon: "🗒️", color: "#c0392b", href: "" },
-    { name: "Change Request Log",    desc: "Yêu cầu thay đổi và quyết định",         icon: "🔄", color: "#c0392b", href: "" },
-    { name: "Risk & Assumption Log", desc: "Rủi ro, giả định, ràng buộc",            icon: "⚠️", color: "#c0392b", href: "" },
-  ]},
-  { title: "📦 Bàn giao", items: [
-    { name: "Hướng dẫn sử dụng",     desc: "Cho Admin, giáo viên, học viên",         icon: "📘", color: "#7a6a2f", href: "docs/test-plan.html" },
-    { name: "Release Notes",         desc: "Các phiên bản đã phát hành",             icon: "🚀", color: "#7a6a2f", href: "docs/test-plan.html" },
+  { title: "🚀Kiểm thử & Phát hành", items: [
+    { name: "Test Plan",         color: "#2e8b57", href: "docs/test-plan.html" },
+    { name: "Test Cases – Module 1",       color: "#2f6fa3", href: "docs/testcases-1.html" },
+    { name: "Test Cases – Module 2",   color: "#2f6fa3", href: "" },
+    { name: "Test Cases – Module 3", color: "#2f6fa3", href: "" },
+    { name: "UAT Plan",         color: "#2e8b57", href: "docs/test-plan.html" },
+    { name: "Bug Report",          color: "#b5483a", href: "" },
+    { name: "Q&A Log",             color: "#c0392b", href: "docs/test-plan.html" },
+    { name: "Hướng dẫn sử dụng",  color: "#7a6a2f", href: "docs/test-plan.html" },
+    { name: "Release Notes",    color: "#7a6a2f", href: "docs/test-plan.html" },
   ]},
 ];
 document.getElementById("updated").textContent = new Date(document.lastModified).toLocaleDateString("vi-VN");
@@ -111,15 +125,76 @@ SECTIONS.forEach(s => {
   const g = document.createElement("div"); g.className = "grid";
   s.items.forEach(i => {
     const el = document.createElement(i.href ? "a" : "div");
-    el.className = "doc" + (i.href ? "" : " soon");
+el.className = "doc" + (i.href ? "" : " soon") + (i.featured ? " featured" : "");
     el.style.setProperty("--c", i.color);
     if (i.href) { el.href = i.href; el.target = "_blank"; el.rel = "noopener"; }
-    el.innerHTML = `<span class="ic">${i.icon}</span><span><strong>${i.name}</strong><small>${i.desc}</small></span>` +
-                   (i.href ? "" : `<span class="tag">Sắp có</span>`);
+    el.innerHTML = `${i.icon ? `<span class="ic">${i.icon}</span>` : ""}<span><strong>${i.name}</strong>${i.desc ? `<small>${i.desc}</small>` : ""}</span>` +
+               (i.featured ? `<span class="badge-noel">🎄 Mở Web</span>` : (i.href ? "" : `<span class="tag">Sắp có</span>`));
+
     g.appendChild(el);
   });
   app.appendChild(g);
 });
 </script>
+
+<style>
+  .snowflake { position: fixed; top: -10px; color: #fff; font-size: 1em; user-select: none; z-index: 9999; pointer-events: none; animation: fall linear infinite; text-shadow: 0 0 4px rgba(15, 23, 42, 0.3); }
+  @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+</style>
+<script>
+  for (let i = 0; i < 25; i++) {
+    let s = document.createElement("div");
+    s.className = "snowflake";
+    s.textContent = ["❄", "❅", "❆", "•"][Math.floor(Math.random() * 4)];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.animationDuration = (Math.random() * 6 + 6) + "s";
+    s.style.animationDelay = Math.random() * 5 + "s";
+    s.style.opacity = Math.random() * 0.6 + 0.3;
+    s.style.fontSize = (Math.random() * 10 + 10) + "px";
+    document.body.appendChild(s);
+  }
+</script>
+<style>
+  .gh-float {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: #0f172a;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 99px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
+    z-index: 100;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .gh-float:hover {
+    background: #1d63b8;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -5px rgba(29, 99, 184, 0.35);
+  }
+  .gh-float svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+  @media (max-width: 640px) {
+    .gh-float { right: 16px; bottom: 16px; padding: 10px 14px; font-size: 0.8rem; }
+  }
+</style>
+
+<a href="https://github.com/nqnhung/test_AI_do_danh_sach" target="_blank" rel="noopener" class="gh-float" title="Xem mã nguồn và tài liệu trên GitHub">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+  </svg>
+  <span>GitHub <br>Nguyen Quynh Nhung</span>
+</a>
 </body>
 </html>
